@@ -19,5 +19,9 @@ SECTIONS
 
     .rodata : { *(.rodata .rodata.*) }
     .data   : { *(.data .data.*) }
-    .bss (NOLOAD) : { *(.bss .bss.*) }
+    .bss (NOLOAD) : {
+        __bss_start = .;
+        *(.bss .bss.*)
+        __bss_end = .;
+    }
 }

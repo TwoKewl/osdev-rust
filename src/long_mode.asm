@@ -3,6 +3,9 @@
 
 section .entry progbits alloc exec nowrite
 
+extern __bss_start
+extern __bss_end
+
 global start_protected_mode
 
 start_protected_mode:
@@ -15,11 +18,12 @@ start_protected_mode:
     mov ss, ax
     mov esp, 0x90000
 
-    ; clear page table memory (3 pages) before writing entries
+    ; zero all .bss (page tables, static Rust vars, etc.) before use
     xor eax, eax
-    mov edi, page_table_pml4
-    mov ecx, (4096 * 3) / 4
-    rep stosd
+    mov edi, __bss_start
+    mov ecx, __bss_end
+    sub ecx, edi
+    rep stosb
 
     mov dword [0xB8000], 0x076F0750 ; Prints 'Po' to screen (White on Black)
 

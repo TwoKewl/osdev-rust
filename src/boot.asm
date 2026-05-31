@@ -36,6 +36,11 @@ read_next_sector:
     jc disk_read_failed
 
     add bx, 512
+    jnc no_seg_adjust
+    mov ax, es
+    add ax, 0x1000          ; compensate: ES += 64KB / 16
+    mov es, ax
+no_seg_adjust:
     inc si
 
     ; advance CHS: sectors are 1..18 on a 1.44MB floppy
