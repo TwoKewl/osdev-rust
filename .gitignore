@@ -1,0 +1,12 @@
+# Rust / Cargo
+/target/
+
+# Build output (disk images, flat binaries)
+/build/
+
+# NASM object files (assembled by build.rs / run.sh)
+*.o
+
+# OS image artefacts
+*.bin
+*.img
